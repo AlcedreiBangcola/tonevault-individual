@@ -18,3 +18,8 @@ User approved the design with changes: new listing names/prices, simple nice des
 - Supabase setup complete after user left group org themselves: matzxijaelivfovxhkjt ACTIVE_HEALTHY, schema migration + seed applied. Counts 8/0/0, RLS all true, client writes/private reads denied. Eight live checks passed. Ignored config.js now uses hosted URL/publishable key. Local fixture stopped.
 - Live Home reloaded with local fixture OFF and no console errors; saved home-live.jpg.
 - Required DevTools screenshots remain: native Chrome currently has an unrelated user Open-file dialog; do not dismiss their unrelated workflow. Personal recording/reflection/predict-run also remain.
+
+- Final evidence captured with native DevTools UI: real products JSON, separate full query/200 Headers screenshot, and Console + rendered offline error. No throttling restored; actual Retry recovered.
+- Predict-then-run complete with saved-before-run predictions and exact outputs, openly AI-assisted. Reflection draft completed (309 words), AIUsage updated. Recording script must stay in chat ONLY per user's explicit instruction.
+
+- Final 7 offline + 8 live checks green. Source/evidence release ia-b-v1.0 prepared; video and student review remain personal handoff. Repository remains private pending instructor access. Recording script NOT saved in repository.

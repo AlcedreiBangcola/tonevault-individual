@@ -34,9 +34,18 @@ Project: `tonevault-individual` (`matzxijaelivfovxhkjt`), ACTIVE_HEALTHY, Singap
 
 ## Still required
 
-- Capture real Supabase DevTools evidence: `network-list.png` and `console-error.png`.
-- Complete personal predict-then-run observations, reflection and unedited recording.
-- Push the final personal repository and tag only after it is ready.
+- The student must review the AI-assisted reflection and predict-then-run disclosure.
+- The student must make the unedited recording in their own voice and submit it on Canvas.
+- The private repository needs instructor access or an explicit visibility change before grading.
+
+## Final evidence and documentation
+
+- Real DevTools screenshots captured: network-list.png (Response), network-headers.png (the same request's GET/query/HTTP 200), console-error.png (Console plus actual rendered offline error).
+- Restored No throttling and clicked Retry: the two Acoustic guitars returned, then All guitars restored all eight.
+- Predict-then-run was completed with explicit AI disclosure: predictions written first, then getProduct('2'), getProduct('7') and getProduct('1&select=*') executed; actual output pasted with comparison. The unmodified stdout is in predict-then-run-output.txt.
+- reflection.md contains a 309-word factual draft answering all six questions. It needs the student's review, not fabricated claims of independent work.
+- README is below 600 words. AIUsage.md includes build, hosted setup, evidence and writing assistance.
+- The recording script was requested in chat only and has not been saved in the repository.
 
 ## Reference checked
 

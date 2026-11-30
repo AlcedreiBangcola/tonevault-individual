@@ -1,32 +1,62 @@
-# Predict, then run — student worksheet
+# Predict, then run
 
-The assignment asks YOU to pick a function, record three predictions before running it, run the inputs, paste the real outputs and explain mismatches. Do not submit this unfinished worksheet. The stock-label helper has already been exercised in automated tests, so use a fresh function/input set rather than claiming those tests were your predictions.
+AI-assisted exercise, recorded November 30, 2026. Predictions below were written before running these three cases for this exercise. Earlier automated checks covered other inputs to this function; this is disclosed rather than claiming the function had never been tested.
 
-Suggested function: `listProducts` from `src/CatalogModel.js`, after connecting your own Supabase database.
+## Function
 
-## 1. Before running
+`getProduct(id)` in `src/CatalogModel.js` requests a product from Supabase by ID. It returns an array. Invalid ID formats return an empty array without making a request.
 
-| Input | Your predicted output |
+## Predictions — written before this exercise's run
+
+| Input | Predicted output |
 | --- | --- |
-| `{ search: 'Yamaha' }` | [Write prediction first] |
-| `{ category: 'Acoustic' }` | [Write prediction first] |
-| `{ search: 'no-such-guitar-123' }` | [Write prediction first] |
+| `getProduct('2')` | One row: Squier Classic Vibe '60s Jazzmaster, price 27950, stock 2. |
+| `getProduct('7')` | One row: Fender Player II Mustang, price 48500, stock 1. |
+| `getProduct('1&select=*')` | An empty array, because the ID contains characters other than positive-integer digits. No REST request should be made. |
 
-## 2. Run after writing predictions
+## Actual output
 
-On the running app, open DevTools Console:
-
-```js
-const model = await import('./src/CatalogModel.js');
-console.log(JSON.stringify(await model.listProducts({ search: 'Yamaha' }), null, 2));
-console.log(JSON.stringify(await model.listProducts({ category: 'Acoustic' }), null, 2));
-console.log(JSON.stringify(await model.listProducts({ search: 'no-such-guitar-123' }), null, 2));
+```json
+{
+  "input": "2",
+  "output": [
+    {
+      "id": 2,
+      "sku": "TV-I-002",
+      "name": "Squier Classic Vibe '60s Jazzmaster",
+      "category": "Electric",
+      "price": 27950,
+      "stock": 2,
+      "image_url": "assets/jazzmaster.svg",
+      "description": "An offset guitar for players drawn to spacious chords and alternative sounds. Classic styling with an approachable feel.",
+      "finish": "Olympic White",
+      "created_at": "2026-11-30T04:50:54.211849+00:00"
+    }
+  ]
+}
+{
+  "input": "7",
+  "output": [
+    {
+      "id": 7,
+      "sku": "TV-I-007",
+      "name": "Fender Player II Mustang",
+      "category": "Electric",
+      "price": 48500,
+      "stock": 1,
+      "image_url": "assets/mustang.svg",
+      "description": "A short-scale offset electric with a compact body and plenty of personality. For players who like a lighter feel and a distinctive look.",
+      "finish": "Coral Red",
+      "created_at": "2026-11-30T04:50:54.211849+00:00"
+    }
+  ]
+}
+{
+  "input": "1&select=*",
+  "output": []
+}
 ```
 
-Paste your actual outputs here:
+## Comparison
 
-[Pending]
-
-## 3. Explain
-
-[Compare all three predictions to the outputs. Explain each mismatch.]
+All three predictions matched the observed results. The valid IDs returned arrays containing the expected guitar, price and stock. The malformed ID returned an empty array because the function rejects it before building a request. There were no mismatches to explain. This is client-side ID validation, not an HTTP 404 response from Supabase.

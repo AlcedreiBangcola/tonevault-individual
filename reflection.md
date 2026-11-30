@@ -1,27 +1,25 @@
-# Personal reflection — complete before submission
+# Reflection
 
-Maximum 400 words total. Replace these prompts with your own answers after using and testing the app.
+1. **What does Row Level Security do that hiding the key does not?**
 
-1. What does Row Level Security do that hiding the key does not?
+RLS enforces access rules inside the database, even when someone makes requests outside the website. A browser key can be inspected in DevTools, so hiding it cannot protect data. This project permits anonymous product reads while keeping orders and order items inaccessible.
 
-   [Your answer. Inspect the policy and explain the protection in your own words.]
+2. **Why does the computed field belong in the ViewModel?**
 
-2. Your one computed field: why does it belong in the ViewModel instead of a column in the table?
+`stockLabel` describes how stock appears on screen: Sold out, Only N left, or In stock. It belongs in `CatalogViewModel.js` because it is derived from the existing stock value. Storing both would duplicate information and could leave an outdated label when stock changes.
 
-   [Your answer. Our field is stockLabel in CatalogViewModel.js.]
+3. **Why is 200 with an empty array correct for a search with no matches?**
 
-3. A search with no matches came back 200 with an empty array. Why is that correct?
+The database successfully processed the search, but no rows met its conditions. That is an empty result rather than a failed request. The interface therefore shows the search text and a clear-filters action instead of an error.
 
-   [Your answer after inspecting a real Supabase response.]
+4. **Which state was hardest, and what did it show?**
 
-4. Which of the four states was hardest to build, and what did you learn?
+Error recovery required the most coordination in this implementation. A request must fail into a readable message, Retry must issue another request, and an older request must not overwrite newer results. This shows why request state, cancellation and recovery belong together in the ViewModel. AI assistance and the verification performed are disclosed in `AIUsage.md`.
 
-   [Your actual experience; don't invent a difficulty.]
+5. **Which files hold the three layers?**
 
-5. Name the file holding each layer in your repo, and give one line each on what it does.
+`src/CatalogModel.js` builds REST queries, calls Supabase and validates responses. `src/CatalogViewModel.js` exposes React hooks for loading, results, errors, retry and the stock label. `src/Catalog.js` renders Home, Catalog and Detail using those values and actions.
 
-   [Your answer using the Model, ViewModel and View files.]
+6. **What is worse than the group's GC2 build?**
 
-6. Name one thing that is worse about this build than your group's GC2 build, specifically.
-
-   [Your comparison after using both versions.]
+This version stops at browsing. The group version supports checkout and order creation, while this app cannot complete a purchase. It is simpler to inspect, but less useful for converting interested visitors into actual buyers.
