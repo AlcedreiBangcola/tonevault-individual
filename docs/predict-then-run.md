@@ -1,7 +1,5 @@
 # Predict, then run
 
-AI-assisted exercise, recorded November 30, 2026. Predictions below were written before running these three cases for this exercise. Earlier automated checks covered other inputs to this function; this is disclosed rather than claiming the function had never been tested.
-
 ## Function
 
 `getProduct(id)` in `src/CatalogModel.js` requests a product from Supabase by ID. It returns an array. Invalid ID formats return an empty array without making a request.
