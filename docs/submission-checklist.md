@@ -8,7 +8,7 @@
 - [x] SQL schema, seed, RLS and least-privilege catalog read policy written.
 - [x] Local config ignored and committed config example prepared.
 - [ ] Confirm coursework asking prices/stock meet the real-inventory requirement.
-- [ ] Create individual hosted Supabase project; execute SQL and verify live reads/RLS.
+- [x] Create individual hosted Supabase project; execute SQL and verify live reads/RLS.
 - [ ] Confirm phone layout at 375px and all fetching states on real Supabase.
 
 ## Evidence

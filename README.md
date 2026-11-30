@@ -30,6 +30,6 @@ Every fetching screen handles loading, empty, error with Retry and ready. Stock 
 
 This is a read-only catalog, without checkout, login or payments. Listing names are real guitar models, but prices and stock are proposed coursework inventory values, not verified market quotes or an actual seller's stock. Confirm these match the instructor's expectation of real business inventory before submission. Original schematic illustrations are explicitly labeled and do not claim to be product photographs.
 
-Hosted Supabase setup is pending: account creation hit the two-active-free-project limit. UI tests use a temporary local fixture, which does not prove hosted database behavior. See `docs/verification.md` and `docs/submission-checklist.md` for outstanding evidence. Reflection and voice recording must be completed personally. The final GitHub submission needs `main` tagged `ia-b-v1.0` after all checks and evidence are complete.
+Hosted Supabase is connected to your separate tonevault-individual project. Eight live API checks pass, including filtering, details, empty results and private-table access denial. See `docs/verification.md` and `docs/submission-checklist.md` for outstanding evidence. Reflection and voice recording must be completed personally. The final GitHub submission needs `main` tagged `ia-b-v1.0` after all checks and evidence are complete.
 
-Optional developer checks, if Node is installed: `node --test tests/*.test.mjs`. Node is not needed to run the storefront.
+Optional developer checks, if Node is installed: `node --test tests/*.test.mjs`; hosted checks: `node tests/live-check.mjs`. Node is not needed to run the storefront.

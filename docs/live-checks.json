@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-30",
+  "project": "tonevault-individual",
+  "projectRef": "matzxijaelivfovxhkjt",
+  "results": [
+    {
+      "check": "Live catalog contains eight new listings",
+      "passed": true,
+      "detail": {
+        "count": 8,
+        "names": [
+          "Yamaha Pacifica 112V",
+          "Squier Classic Vibe '60s Jazzmaster",
+          "Epiphone Casino",
+          "Gretsch G2622 Streamliner",
+          "Ibanez AZES40",
+          "Yamaha FS800",
+          "Fender Player II Mustang",
+          "Taylor GS Mini Mahogany"
+        ]
+      }
+    },
+    {
+      "check": "Live category filter reaches Supabase",
+      "passed": true,
+      "detail": [
+        "Yamaha FS800",
+        "Taylor GS Mini Mahogany"
+      ]
+    },
+    {
+      "check": "Live name search is case-insensitive",
+      "passed": true,
+      "detail": [
+        "Yamaha Pacifica 112V",
+        "Yamaha FS800"
+      ]
+    },
+    {
+      "check": "Live zero-match search returns an empty array",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Search symbols do not broaden the query",
+      "passed": true,
+      "detail": "All five literal searches returned zero rows"
+    },
+    {
+      "check": "Live detail reads the selected sold-out product",
+      "passed": true,
+      "detail": {
+        "name": "Epiphone Casino",
+        "stock": 0
+      }
+    },
+    {
+      "check": "Unknown live detail ID returns empty",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "Anonymous clients cannot list private order tables",
+      "passed": true,
+      "detail": {
+        "orders": 401,
+        "order_items": 401
+      }
+    }
+  ]
+}

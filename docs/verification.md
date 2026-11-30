@@ -2,7 +2,7 @@
 
 ## Scope
 
-The UI checks below used a temporary local HTTP/SQLite fixture seeded from `db/seed.sql`. It is outside this repository and is NOT Supabase, PostgREST, hosted RLS verification, or final course evidence. No group database was changed. Hosted project creation was quoted at $0/month but blocked by the account's two-active-free-project limit.
+The UI checks below used a temporary local HTTP/SQLite fixture seeded from `db/seed.sql`. It is outside this repository and is NOT Supabase, PostgREST, hosted RLS verification, or final course evidence. No group database was changed. Hosted creation initially hit the two-active-free-project limit. After the user left the group organization, tonevault-individual was created in the selected personal organization at a quoted $0/month.
 
 ## Checks actually run
 
@@ -20,10 +20,20 @@ The UI checks below used a temporary local HTTP/SQLite fixture seeded from `db/s
 
 Local design screenshots in `docs/previews/` are previews, **not** the required Network/Console screenshots.
 
+## Hosted verification completed
+
+Project: `tonevault-individual` (`matzxijaelivfovxhkjt`), ACTIVE_HEALTHY, Singapore.
+
+- Applied schema.sql as create_individual_storefront, then seed.sql; SQL confirmed products=8, orders=0 and order_items=0.
+- All three tables have RLS enabled. The sole public policy is products SELECT to anon.
+- SQL privilege checks: anon product INSERT/UPDATE/DELETE and order/order-item SELECT are all false.
+- `node tests/live-check.mjs`: **8 live checks passed**. Real catalog, Acoustic category, case-insensitive Yamaha search, empty result, five special-symbol searches, sold-out detail, nonexistent detail ID and both private-table reads (denied with HTTP 401/403). Actual results are in live-checks.json.
+- Stopped the temporary local data service and reloaded the app; Home displayed the three live products and no console errors.
+- Supabase security advisor reported only two INFO notices: RLS enabled without policies on orders and order_items. This is intentional for this read-only assignment stage. [Advisor explanation](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy). No policies were added just to silence the notices.
+- The browser-safe publishable key is stored only in ignored config.js, not in Git.
+
 ## Still required
 
-- Create a separate hosted Supabase project, apply schema/seed and connect the publishable key.
-- Verify actual PostgREST search results (including special symbols), public catalog reads, private orders, and forbidden writes.
 - Capture real Supabase DevTools evidence: `network-list.png` and `console-error.png`.
 - Complete personal predict-then-run observations, reflection and unedited recording.
 - Push the final personal repository and tag only after it is ready.

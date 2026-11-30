@@ -14,3 +14,7 @@ User approved the design with changes: new listing names/prices, simple nice des
 - Local checks completed: empty/clear, invalid ID, sold-out Detail, intentional HTTP 503 then working Retry; Chrome Home/Catalog/Detail at 375px had no horizontal overflow.
 - Review findings fixed: dynamic config loading prevents blank app on missing config; payload validation covers all rendered fields; escaped imatch avoids ilike star aliasing. Seven automated tests pass.
 - Browser verified missing config guidance on a fresh-origin tab; local test config restored. No hosted project or membership change yet.
+
+- Supabase setup complete after user left group org themselves: matzxijaelivfovxhkjt ACTIVE_HEALTHY, schema migration + seed applied. Counts 8/0/0, RLS all true, client writes/private reads denied. Eight live checks passed. Ignored config.js now uses hosted URL/publishable key. Local fixture stopped.
+- Live Home reloaded with local fixture OFF and no console errors; saved home-live.jpg.
+- Required DevTools screenshots remain: native Chrome currently has an unrelated user Open-file dialog; do not dismiss their unrelated workflow. Personal recording/reflection/predict-run also remain.
