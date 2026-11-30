@@ -1,0 +1,35 @@
+# Verification — November 30, 2026
+
+## Scope
+
+The UI checks below used a temporary local HTTP/SQLite fixture seeded from `db/seed.sql`. It is outside this repository and is NOT Supabase, PostgREST, hosted RLS verification, or final course evidence. No group database was changed. Hosted project creation was quoted at $0/month but blocked by the account's two-active-free-project limit.
+
+## Checks actually run
+
+- `node --test tests/*.test.mjs`: **7 tests passed** after fixes. Tests cover literal server query parameters, invalid ID behavior, selected-ID results, HTTP errors, malformed product responses, missing configuration recovery and stock label boundaries.
+- Browser startup initially failed because Babel resolves JSX module imports relative to the HTML page. The corrected path successfully renders the React app.
+- Home showed three featured products; Catalog showed eight products with the new names and prices.
+- Acoustic category filtering showed Yamaha FS800 and Taylor GS Mini Mahogany.
+- Search for `zzzz-no-guitar` showed a zero-result state quoting the search; Clear search & filters restored eight products.
+- Epiphone Casino detail showed stock zero and a disabled Currently sold out button.
+- Detail ID `999999` showed Guitar not found, with a link back.
+- Deliberate local HTTP 503 produced the rendered error and Retry. Restoring the test service and clicking Retry restored eight products.
+- Chrome at **375 × 812**: Home, Catalog and sold-out Detail each reported `innerWidth=375` and `document.documentElement.scrollWidth=375`. No horizontal overflow.
+- A fresh-origin browser tab with config.js temporarily removed showed the recoverable config error and Retry instead of a blank/loading-only page.
+- Whole-project read-only review identified missing-config startup, literal asterisk semantics and malformed payload handling; these were fixed. Search now uses PostgREST `imatch` with escaped regex symbols; ordinary text remains a case-insensitive substring search. Hosted confirmation remains pending.
+
+Local design screenshots in `docs/previews/` are previews, **not** the required Network/Console screenshots.
+
+## Still required
+
+- Create a separate hosted Supabase project, apply schema/seed and connect the publishable key.
+- Verify actual PostgREST search results (including special symbols), public catalog reads, private orders, and forbidden writes.
+- Capture real Supabase DevTools evidence: `network-list.png` and `console-error.png`.
+- Complete personal predict-then-run observations, reflection and unedited recording.
+- Push the final personal repository and tag only after it is ready.
+
+## Reference checked
+
+Supabase Data API grants/RLS: https://supabase.com/docs/guides/api/securing-your-api
+
+PostgREST matching operators: https://docs.postgrest.org/en/stable/references/api/tables_views.html
