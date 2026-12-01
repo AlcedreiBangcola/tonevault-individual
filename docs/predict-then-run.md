@@ -2,15 +2,15 @@
 
 ## Function
 
-The function I used is `getProduct(id)` from `src/CatalogModel.js`. It looks up a guitar in Supabase using its ID and returns the result in an array. If the ID has an invalid format, it returns `[]` without sending a request.
+I used `getProduct(id)` from `src/CatalogModel.js`. This function finds a guitar in Supabase using its ID. It returns the matching product in an array, or `[]` if the ID format is invalid.
 
 ## Predictions — written before this exercise's run
 
 | Input | Predicted output |
 | --- | --- |
-| `getProduct('2')` | I expect an array with the Squier Classic Vibe '60s Jazzmaster. Its price should be 27950, with 2 units in stock. |
-| `getProduct('7')` | I expect an array with the Fender Player II Mustang. Its price should be 48500, with 1 unit in stock. |
-| `getProduct('1&select=*')` | I expect `[]` because this is not a valid numeric ID. The function should stop before sending a request to Supabase. |
+| `getProduct('2')` | This should return the Squier Classic Vibe '60s Jazzmaster in an array, with a price of 27950 and stock of 2. |
+| `getProduct('7')` | I think this will return the Fender Player II Mustang in an array. Its price should be 48500 and its stock should be 1. |
+| `getProduct('1&select=*')` | I expect an empty array, `[]`, since the input has extra characters instead of just a numeric ID. It should not send a request to Supabase. |
 
 ## Actual output
 
@@ -57,4 +57,4 @@ The function I used is `getProduct(id)` from `src/CatalogModel.js`. It looks up 
 
 ## Comparison
 
-All three results matched the predictions. IDs 2 and 7 returned the guitars I expected, with the same prices and stock values. The last input returned `[]` because the function checks the ID before sending a request. So the empty result came from the validation in the code, rather than a 404 response from Supabase. There were no differences between the predictions and the actual results.
+All three outputs matched what I expected. IDs 2 and 7 returned the correct guitars, including their prices and stock. The last input returned `[]`. The part that matters here is that the code rejects the invalid ID before making a request, so Supabase did not return a 404. This helped me understand that an empty array can also come from the function's own input check.
