@@ -2,15 +2,15 @@
 
 ## Function
 
-`getProduct(id)` in `src/CatalogModel.js` requests a product from Supabase by ID. It returns an array. Invalid ID formats return an empty array without making a request.
+The function I used is `getProduct(id)` from `src/CatalogModel.js`. It looks up a guitar in Supabase using its ID and returns the result in an array. If the ID has an invalid format, it returns `[]` without sending a request.
 
 ## Predictions — written before this exercise's run
 
 | Input | Predicted output |
 | --- | --- |
-| `getProduct('2')` | One row: Squier Classic Vibe '60s Jazzmaster, price 27950, stock 2. |
-| `getProduct('7')` | One row: Fender Player II Mustang, price 48500, stock 1. |
-| `getProduct('1&select=*')` | An empty array, because the ID contains characters other than positive-integer digits. No REST request should be made. |
+| `getProduct('2')` | I expect an array with the Squier Classic Vibe '60s Jazzmaster. Its price should be 27950, with 2 units in stock. |
+| `getProduct('7')` | I expect an array with the Fender Player II Mustang. Its price should be 48500, with 1 unit in stock. |
+| `getProduct('1&select=*')` | I expect `[]` because this is not a valid numeric ID. The function should stop before sending a request to Supabase. |
 
 ## Actual output
 
@@ -57,4 +57,4 @@
 
 ## Comparison
 
-All three predictions matched the observed results. The valid IDs returned arrays containing the expected guitar, price and stock. The malformed ID returned an empty array because the function rejects it before building a request. There were no mismatches to explain. This is client-side ID validation, not an HTTP 404 response from Supabase.
+All three results matched the predictions. IDs 2 and 7 returned the guitars I expected, with the same prices and stock values. The last input returned `[]` because the function checks the ID before sending a request. So the empty result came from the validation in the code, rather than a 404 response from Supabase. There were no differences between the predictions and the actual results.
