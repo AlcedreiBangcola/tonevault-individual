@@ -16,7 +16,7 @@ function Footer() {
 }
 
 function StockBadge({ product }) {
-  return <span className={`stock-badge ${product.stock === 0 ? 'sold' : product.stock <= 3 ? 'low' : ''}`}><span aria-hidden="true">●</span> {product.stockLabel}</span>;
+  return <span className="stock-badge" data-stock-label={product.stockLabel}><span aria-hidden="true">●</span> {product.stockLabel}</span>;
 }
 
 function ProductCard({ product, number }) {
@@ -63,7 +63,7 @@ function Catalog() {
 function Detail({ id }) {
   const vm = useProduct(id);
   const product = vm.products[0];
-  return <><Header active="catalog" /><main className="content-width detail-main"><a className="back-link" href="?screen=catalog">← Back to the collection</a><RequestState vm={vm} detail>{product && <article className="detail-layout"><div className="detail-art"><span className="eyebrow">THE TONEVAULT COLLECTION</span><img src={product.image_url || 'assets/pacifica.svg'} alt={`Illustration of ${product.name} in ${product.finish}`} /><span className="illustration-note">Illustration for reference</span></div><div className="detail-copy"><p className="eyebrow">{product.category} / {product.sku}</p><h1>{product.name}</h1><p className="detail-finish">{product.finish}</p><StockBadge product={product} /><p className="detail-price">{money.format(product.price)}</p><p className="detail-description">{product.description}</p><dl className="spec-list"><div><dt>Category</dt><dd>{product.category}</dd></div><div><dt>Finish</dt><dd>{product.finish}</dd></div><div><dt>Available stock</dt><dd>{product.stock} unit{product.stock === 1 ? '' : 's'}</dd></div></dl>{product.stock === 0 ? <button className="button sold-button" disabled>Currently sold out</button> : <a className="button primary detail-cta" href="?screen=catalog">Explore more guitars <span aria-hidden="true">↗</span></a>}<p className="detail-footnote">A catalog to explore. Online ordering is not available.</p></div></article>}</RequestState></main><Footer /></>;
+  return <><Header active="catalog" /><main className="content-width detail-main"><a className="back-link" href="?screen=catalog">← Back to the collection</a><RequestState vm={vm} detail>{product && <article className="detail-layout"><div className="detail-art"><span className="eyebrow">THE TONEVAULT COLLECTION</span><img src={product.image_url || 'assets/pacifica.svg'} alt={`Illustration of ${product.name} in ${product.finish}`} /><span className="illustration-note">Illustration for reference</span></div><div className="detail-copy"><p className="eyebrow">{product.category} / {product.sku}</p><h1>{product.name}</h1><p className="detail-finish">{product.finish}</p><StockBadge product={product} /><p className="detail-price">{money.format(product.price)}</p><p className="detail-description">{product.description}</p><dl className="spec-list"><div><dt>Category</dt><dd>{product.category}</dd></div><div><dt>Finish</dt><dd>{product.finish}</dd></div><div><dt>Available stock</dt><dd>{product.stock} unit{product.stock === 1 ? '' : 's'}</dd></div></dl>{product.stockLabel === 'Sold out' ? <button className="button sold-button" disabled>Currently sold out</button> : <a className="button primary detail-cta" href="?screen=catalog">Explore more guitars <span aria-hidden="true">↗</span></a>}<p className="detail-footnote">A catalog to explore. Online ordering is not available.</p></div></article>}</RequestState></main><Footer /></>;
 }
 
 // Browser navigation is confined to the entry point; ViewModels never touch the DOM.

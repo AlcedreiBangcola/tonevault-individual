@@ -52,3 +52,7 @@ Project: `tonevault-individual` (`matzxijaelivfovxhkjt`), ACTIVE_HEALTHY, Singap
 Supabase Data API grants/RLS: https://supabase.com/docs/guides/api/securing-your-api
 
 PostgREST matching operators: https://docs.postgrest.org/en/stable/references/api/tables_views.html
+
+## December 1 final audit
+
+See final-audit.md for the current requirement-by-requirement result and outstanding limitations. Fresh checks: 7 unit tests and 8 live API checks passed; SQL confirmed the active database, counts, RLS and read policy/grants. Browser checks reconfirmed live Home/Catalog/Detail, empty search with clear action, invalid-ID feedback and the disabled sold-out button. At 375x812, all three screen widths remained 375px. The View now consumes the computed stockLabel for styling and sold-out availability rather than repeating the stock thresholds. AIUsage.md again uses the assignment's required table. The selected video and coursework inventory remain unchanged at the user's request; neither is certified as meeting its literal requirement.

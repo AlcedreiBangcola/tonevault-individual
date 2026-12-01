@@ -32,4 +32,4 @@ await check('Anonymous clients cannot list private order tables',async()=>{
   assert.ok([401,403].includes(response.status),`${table}: expected denial, got ${response.status}`);statuses[table]=response.status;
  }return statuses;
 });
-await writeFile(new URL('../docs/live-checks.json',import.meta.url),JSON.stringify({date:'2026-11-30',project:'tonevault-individual',projectRef:'matzxijaelivfovxhkjt',results},null,2)+'\n');
+await writeFile(new URL('../docs/live-checks.json',import.meta.url),JSON.stringify({date:new Date().toISOString().slice(0,10),project:'tonevault-individual',projectRef:'matzxijaelivfovxhkjt',results},null,2)+'\n');

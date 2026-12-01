@@ -1,29 +1,26 @@
 # Finish and submit
 
-## Completed
-- [x] Separate React CDN implementation with a different design and eight new guitar listings/prices.
-- [x] Home, Catalog and Detail; backend name/category queries; invalid-ID not-found state.
-- [x] Model/ViewModel/View separation, hook consumption and exactly one stockLabel computed field.
-- [x] Individual hosted Supabase project, three tables, eight products, empty order tables.
-- [x] RLS on all tables; public product reads only; client writes/private reads denied.
-- [x] Reproducible schema.sql/seed.sql applied successfully to the initially blank hosted project.
-- [x] Ignored config.js and committed config.example.js; no secret key in browser/repository.
-- [x] Seven offline automated tests and eight live API checks passed.
-- [x] Phone-width layout checked at 375px; live loading/empty/error/ready and Retry demonstrated.
-- [x] docs/network-list.png + companion network-headers.png + docs/console-error.png captured from real DevTools.
-- [x] docs/predict-then-run.md: predictions saved first, real outputs and comparison; AI assistance disclosed.
-- [x] reflection.md: six-answer draft under 400 words.
-- [x] README below 600 words; AIUsage.md includes meaningful assistance.
-- [x] Source/evidence version tagged `ia-b-v1.0` on main.
-- [x] Own GitHub repository: https://github.com/AlcedreiBangcola/tonevault-individual
+## Completed and checked
 
-## Student handoff
-- [ ] Review reflection.md and the AI-assisted exercise so you understand and agree with the answers.
-- [ ] Confirm the proposed asking prices/stock meet your instructor's business-inventory requirement.
-- [ ] Record one unedited video, your own voice, maximum 90 seconds. The script/instructions are in chat only at your request.
-- [ ] Give the instructor access to the private repository, or explicitly choose to make it public.
-- [ ] Submit the repository/tag link and recording on Canvas by the verified deadline.
+- [x] Individual React CDN storefront, three screens and Model/ViewModel/View files.
+- [x] Personal active Supabase project, three tables, eight products, RLS and public product reads only.
+- [x] Committed db/schema.sql, db/seed.sql and config.example.js; config.js ignored.
+- [x] Loading, empty, error/Retry and ready implementations; sold-out and not-found behavior.
+- [x] Phone layout at 375px without horizontal overflow.
+- [x] Seven automated tests and eight live API checks passed.
+- [x] Required screenshot files, plus companion network-headers.png.
+- [x] Predict then Run predictions, real outputs and comparisons.
+- [x] README under 600 words and six-answer reflection under 400 words.
+- [x] AIUsage.md restored to the required five-column table.
 
-Project dashboard: https://supabase.com/dashboard/project/matzxijaelivfovxhkjt
+## Before submission
 
-No deployment is required. Keep your individual database active for grading. The recording cannot be replaced by an AI voice or a generated video.
+- [ ] Review the reflection and Predict then Run explanations.
+- [ ] Ensure instructor can access the private repository, or explicitly choose public visibility.
+- [ ] Ensure instructor can view the Drive recording; it currently has owner-only access.
+- [ ] Understand the video exception: the selected edited copy is 96.47 seconds, while the brief requires an unedited recording of at most 90 seconds. User asked to leave the video unchanged.
+- [ ] Understand the inventory exception: current prices and quantities remain coursework estimates at the user's instruction.
+- [ ] For a strict single-image match, retake network-list.png with full query, HTTP 200 and JSON together. Current evidence uses the additional Headers screenshot for status/query.
+- [ ] Submit the repository/tag link and recording on Canvas.
+
+See [final-audit.md](final-audit.md) for the full verified status and release preparation. Keep the Supabase project active for grading. No deployment is required.
