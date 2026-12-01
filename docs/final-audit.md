@@ -31,8 +31,8 @@ https://chivalrous-taleggio-c3e.notion.site/Individual-Finals-422f506894a38067aa
 
 ## Remaining limitations and submission actions
 
-1. Access: GitHub is PRIVATE and collaborator readback lists only the owner. Invite the instructor or choose a public repository before submitting a link. Neither action has been performed without the user's choice.
-2. Drive access: the uploaded 1.2x recording is present, but permission readback shows shared=false and owner-only access. Share it with the instructor or allow link viewing before submitting that link.
+1. Access resolved: the user authorized public access. GitHub visibility readback confirmed PUBLIC on December 1, 2026.
+2. Drive access resolved: permission readback confirmed anyone/reader with allowFileDiscovery=false. Anyone with the recording link can view it.
 3. Recording: source duration is 115.68 seconds; the selected edited 1.2x copy is 96.47 seconds. The assignment says unedited, own voice, no AI, maximum 90 seconds. At the user's instruction, leave the video unchanged. Recording compliance is not marked as passed.
 4. Inventory: names are real guitar models, but the prices/quantities are coursework estimates. The user chose to retain them. The assignment asks for real peso prices and stock, so literal compliance cannot be certified.
 5. Network evidence: docs/network-list.png shows actual JSON and the selected request, but the request name is truncated and HTTP 200 is shown in companion docs/network-headers.png. Both are unedited captures of the same request. For the strictest reading of the single-image requirement, retake network-list.png with query, status and JSON visible together.

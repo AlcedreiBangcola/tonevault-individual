@@ -16,8 +16,8 @@
 ## Before submission
 
 - [ ] Review the reflection and Predict then Run explanations.
-- [ ] Ensure instructor can access the private repository, or explicitly choose public visibility.
-- [ ] Ensure instructor can view the Drive recording; it currently has owner-only access.
+- [x] GitHub repository made public at the user's request; visibility verified.
+- [x] Drive recording set to Anyone with the link — Viewer; permission verified.
 - [ ] Understand the video exception: the selected edited copy is 96.47 seconds, while the brief requires an unedited recording of at most 90 seconds. User asked to leave the video unchanged.
 - [ ] Understand the inventory exception: current prices and quantities remain coursework estimates at the user's instruction.
 - [ ] For a strict single-image match, retake network-list.png with full query, HTTP 200 and JSON together. Current evidence uses the additional Headers screenshot for status/query.
