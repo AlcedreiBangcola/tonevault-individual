@@ -25,7 +25,7 @@ https://chivalrous-taleggio-c3e.notion.site/Individual-Finals-422f506894a38067aa
 | README | 457 whitespace-separated words, below 600 |
 | Reflection | Six answers, 309 whitespace-separated words, below 400; student review still needed |
 | Predict then Run | Three inputs, predictions, exact recorded outputs, comparison; actual output block preserved |
-| AI disclosure | Required five-column table restored, using ChatGPT as the tool name and one row per meaningful use |
+| AI disclosure | At the user's request, a short paragraph replaces the table. It discloses understanding, implementation, written drafts, testing and recording preparation; it does not match the required five-column table format |
 | Config and secrets | config.js ignored, not tracked and absent from Git history; no secret-key-format matches found in tracked text; example config committed |
 | Recording guide | Kept outside the repository, as requested |
 

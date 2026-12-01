@@ -11,7 +11,7 @@
 - [x] Required screenshot files, plus companion network-headers.png.
 - [x] Predict then Run predictions, real outputs and comparisons.
 - [x] README under 600 words and six-answer reflection under 400 words.
-- [x] AIUsage.md restored to the required five-column table.
+- [ ] AIUsage.md uses a short paragraph at the user's request; the assignment specifies a five-column table.
 
 ## Before submission
 
